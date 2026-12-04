@@ -24,6 +24,11 @@ def signup():
 
     if request.method == "POST":
         email = request.form.get("email") 
-        password = request.form.get("password")
+        password = request.form.get("password") 
+ 
+        existing_user = db.query(models.user).filter_by(email=email)
+        if existing_user:
+            return "User already exists"
+            
 if __name__ == "__main__":
     app.run(debug=True)
