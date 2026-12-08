@@ -28,7 +28,11 @@ def signup():
  
         existing_user = db.query(models.user).filter_by(email=email)
         if existing_user:
-            return "User already exists"
+            return "User already exists" 
+
+            user=models.User(email=email, password=password)
+            db.add(user)
+            db.commit()
             
 if __name__ == "__main__":
     app.run(debug=True)
