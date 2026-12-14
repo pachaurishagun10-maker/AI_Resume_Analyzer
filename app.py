@@ -33,6 +33,11 @@ def signup():
             user=models.User(email=email, password=password)
             db.add(user)
             db.commit()
+<<<<<<< HEAD
+=======
+            return redirect("/login")
+    return render_template("signup.html")
+>>>>>>> 97b5356 (Added signup)
             
 if __name__ == "__main__":
     app.run(debug=True)
