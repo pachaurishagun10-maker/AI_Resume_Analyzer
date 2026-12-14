@@ -33,11 +33,19 @@ def signup():
             user=models.User(email=email, password=password)
             db.add(user)
             db.commit()
-<<<<<<< HEAD
-=======
+
             return redirect("/login")
     return render_template("signup.html")
->>>>>>> 97b5356 (Added signup)
+
+#LOGIN
+@app.route("/login", methods=["GET" , "POST"])
+def login():
+    db = SessionLocal()
+
+    if request.method == "Post":
+        email = request.form.get("email")
+        password = request.form.get("password")
+        
             
 if __name__ == "__main__":
     app.run(debug=True)
