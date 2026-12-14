@@ -45,7 +45,14 @@ def login():
     if request.method == "Post":
         email = request.form.get("email")
         password = request.form.get("password")
-        
+
+        user = db.query(models.User).filter_by(email=email, password=password).first()
+        if user:
+            session["user"] = user.email
+            return redirect("/dashboard")
+        else:
+            return "Invalid credentials"
+    return render_template("login.html")
             
 if __name__ == "__main__":
     app.run(debug=True)
