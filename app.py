@@ -52,7 +52,22 @@ def login():
             return redirect("/dashboard")
         else:
             return "Invalid credentials"
-    return render_template("login.html")
+    return render_template("login.html") 
+
+#DASHBOARD
+@app.route("/dashboard",methods=["GET" , "POST"])
+def dashboard():
+    if "user" not in session:
+        return redirect("/login")
+
+    result = None
+
+    if request.method == "POST":
+        user_goal = request.form.get("role")
+        resume_text = request.form.get("resume")
+
+        file = request.files.get("file")
+             
             
 if __name__ == "__main__":
     app.run(debug=True)
