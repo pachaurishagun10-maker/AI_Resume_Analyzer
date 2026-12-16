@@ -79,6 +79,12 @@ def dashboard():
                 resume_text = text
             except Exception as e:
                 result = {"error": f"PDF error: {str(e)}"}
-            
+
+        elif file.filename.endswith(".docx")
+            try:
+                doc = docx.Document(file)
+                text = ""
+                for para in doc.paragraphs:
+                    text += para.text +"\n"
 if __name__ == "__main__":
     app.run(debug=True)
