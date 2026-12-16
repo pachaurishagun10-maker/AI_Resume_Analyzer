@@ -67,7 +67,18 @@ def dashboard():
         resume_text = request.form.get("resume")
 
         file = request.files.get("file")
-             
+        
+#file handling 
+    if file and file.name != "":
+        if file.filename.endswith(".pdf"):
+            try:
+                pdf_reader = PyPDF2.PdfReader(file)
+                text = ""
+                for page in pdf_reader.pages:
+                    text += page.extract_text() or ""
+                resume_text = text
+            except Exception as e:
+                result = {"error": f"PDF error: {str(e)}"}
             
 if __name__ == "__main__":
     app.run(debug=True)
