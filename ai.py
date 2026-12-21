@@ -11,6 +11,12 @@ Evaluate the resume based on the user's goal.
 
 User goal: "{user_goal}"
 
+STRICT RULES:
+- Extract only relevant skills for this goal
+- Remove irrelevant tools [excel for backend, etc]
+- Identify real gaps
+- Generate roadmap only for missing field
+- Make output DIFFERENT based on goal
 
 
 """
