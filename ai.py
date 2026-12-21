@@ -18,5 +18,12 @@ STRICT RULES:
 - Generate roadmap only for missing field
 - Make output DIFFERENT based on goal
 
+Return only JSON
+{{
+"skills":[],
+"missing_skills": [],
+"roadmap": [],
+"Interview_questions":[]    
+}}
 
 """
