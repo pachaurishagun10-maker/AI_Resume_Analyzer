@@ -24,6 +24,12 @@ Return only JSON
 "missing_skills": [],
 "roadmap": [],
 "Interview_questions":[]    
+
 }}
 
+Resume:
+{resume_text}
+
 """
+    
+   
