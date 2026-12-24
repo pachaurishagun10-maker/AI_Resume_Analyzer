@@ -31,5 +31,9 @@ Resume:
 {resume_text}
 
 """
-    
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4.1-mini",
+            temperature=0.3,
+        )
    
